@@ -1,0 +1,21 @@
+name = "bq-hors-ligne"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+# Static files (index.html, assets/, favicon.ico) are uploaded from the repo root.
+# .assetsignore keeps the worker code, config and git files out of the upload.
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = true
+
+[vars]
+# Seconds until crawlers should retry, or an HTTP date (e.g. "Mon, 05 Jan 2027 13:00:00 GMT").
+RETRY_AFTER = "86400"
+
+# The Worker takes over these hostnames. Each needs a proxied (orange cloud)
+# DNS record in Cloudflare; the record's target doesn't matter while the route is active.
+routes = [
+  { pattern = "biodiversite-quebec.ca/*", zone_name = "biodiversite-quebec.ca" },
+  { pattern = "www.biodiversite-quebec.ca/*", zone_name = "biodiversite-quebec.ca" },
+]

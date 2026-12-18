@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biodiversité Québec – Hors ligne pour les Fêtes / Offline for the holidays</title>
+  <meta name="description" content="Le portail Biodiversité Québec est temporairement hors ligne pendant la période des Fêtes. / The Biodiversité Québec portal is temporarily offline over the holidays.">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --darkv1: #353535;
+      --bqdarkgreen: #2e483e;
+      --bqtopaz: #3e8986;
+      --bqturquoise: #7bb5b1;
+      --bqorange: #e0b658;
+      --bqlightorange: #efb850;
+      --bqdarkorange: #a6612d;
+      --bqcream: #f1dca9;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      font-family: "Lato", sans-serif;
+      color: #fff;
+      background: var(--bqdarkgreen);
+    }
+
+    /* Header – same dark bar as the portal */
+    header {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      height: 50px;
+      padding: 0 2rem;
+      background: var(--darkv1);
+      box-shadow: 0 2px 2px 2px rgba(9, 9, 9, 0.23);
+    }
+    @media (min-width: 1024px) { header { padding: 0 5rem; } }
+    header img { width: 130px; height: auto; display: block; }
+    header .lang {
+      margin-left: auto;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+    }
+    header .lang:hover { color: #fff; }
+
+    /* Hero */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.25rem;
+      background:
+        linear-gradient(180deg, rgba(46, 72, 62, 0.55) 0%, rgba(46, 72, 62, 0.85) 100%),
+        url("/assets/background.jpeg") center / cover no-repeat;
+    }
+    .card {
+      width: 100%;
+      max-width: 760px;
+      display: grid;
+      gap: 2.5rem;
+    }
+    @media (min-width: 768px) { .card { grid-template-columns: 1fr 1fr; } }
+    .msg { border-top: 4px solid var(--bqlightorange); padding-top: 1.25rem; }
+    .msg:nth-child(2) { border-top-color: var(--bqturquoise); }
+    .eyebrow {
+      font-family: "Roboto", sans-serif;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.8rem;
+      color: var(--bqcream);
+      margin: 0 0 0.75rem;
+    }
+    h1 {
+      font-family: "Roboto", sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+      line-height: 1.15;
+      margin: 0 0 1rem;
+      text-wrap: balance;
+    }
+    p { font-size: 1.05rem; line-height: 1.55; margin: 0 0 0.9rem; }
+    .return { font-weight: 700; color: var(--bqcream); }
+
+    /* Footer – same as the portal */
+    footer {
+      background: var(--darkv1);
+      padding: 1.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.75);
+    }
+    footer img { width: 220px; max-width: 60vw; height: auto; display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/"><img src="/assets/logo-header.png" alt="Biodiversité Québec"></a>
+    <a class="lang" href="#en" lang="en">EN-English</a>
+  </header>
+
+  <main>
+    <div class="card">
+      <section class="msg" lang="fr">
+        <p class="eyebrow">Maintenance des Fêtes</p>
+        <h1>Le portail est temporairement hors ligne</h1>
+        <p>Le portail Biodiversité Québec et ses outils (atlas, indicateurs, réseau de suivi) sont indisponibles pendant la période des Fêtes.</p>
+        <!-- Ajouter la date de retour ici si connue, ex. : Retour prévu le 5 janvier 2027. -->
+        <p class="return">Nous serons de retour en janvier. Joyeuses Fêtes!</p>
+      </section>
+
+      <section class="msg" id="en" lang="en">
+        <p class="eyebrow">Holiday maintenance</p>
+        <h1>The portal is temporarily offline</h1>
+        <p>The Biodiversité Québec portal and its tools (atlas, indicators, monitoring network) are unavailable over the holiday period.</p>
+        <!-- Add the return date here if known, e.g.: Expected back on January 5, 2027. -->
+        <p class="return">We'll be back in January. Happy holidays!</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <img src="/assets/logo-fr.svg" alt="Biodiversité Québec">
+  </footer>
+</body>
+</html>

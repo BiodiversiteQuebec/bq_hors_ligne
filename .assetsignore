@@ -1,0 +1,10 @@
+.git
+.assetsignore
+.nojekyll
+wrangler.toml
+src
+README.md
+CNAME
+404.html
+node_modules
+.wrangler
